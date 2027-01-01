@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parent.parent
 FRONTEND = ROOT / "frontend"
 load_dotenv(ROOT / ".env")
 
-app = FastAPI(title="Nytherix AI", version="0.2.0")
+app = FastAPI(title="Nytherix AI", version="0.3.0")
 app.mount("/static", StaticFiles(directory=FRONTEND), name="static")
 
 
@@ -32,8 +32,9 @@ def health():
     return {
         "status": "ok",
         "project": "Nytherix AI",
-        "version": "0.2.0",
-        "ai_configured": bool(os.getenv("OPENAI_API_KEY")),
+        "version": "0.3.0",
+        "ai_configured": bool(os.getenv("XAI_API_KEY")),
+        "provider": "xAI / Grok",
     }
 
 
@@ -44,15 +45,18 @@ def home():
 
 @app.post("/api/chat")
 def chat(request: ChatRequest):
-    api_key = os.getenv("OPENAI_API_KEY")
+    api_key = os.getenv("XAI_API_KEY")
     if not api_key:
         raise HTTPException(
             status_code=503,
-            detail="لم يتم إعداد مفتاح الذكاء الاصطناعي بعد. أضف OPENAI_API_KEY في ملف .env على الخادم.",
+            detail="لم يتم إعداد مفتاح Grok بعد. أضف XAI_API_KEY في إعدادات الخادم.",
         )
 
     try:
-        client = OpenAI(api_key=api_key)
+        client = OpenAI(
+            api_key=api_key,
+            base_url="https://api.x.ai/v1",
+        )
         conversation = [
             {
                 "role": "system",
@@ -70,12 +74,12 @@ def chat(request: ChatRequest):
         )
         conversation.append({"role": "user", "content": request.message})
 
-        response = client.responses.create(
-            model=os.getenv("OPENAI_MODEL", "gpt-4.1-mini"),
-            input=conversation,
-            max_output_tokens=700,
+        response = client.chat.completions.create(
+            model=os.getenv("XAI_MODEL", "grok-3-mini"),
+            messages=conversation,
+            max_tokens=700,
         )
-        answer = response.output_text.strip()
+        answer = (response.choices[0].message.content or "").strip()
         if not answer:
             raise HTTPException(status_code=502, detail="لم يصل رد نصي من النموذج.")
         return {"reply": answer}
@@ -85,5 +89,5 @@ def chat(request: ChatRequest):
         # Do not expose provider errors, credentials, or internal details to the browser.
         raise HTTPException(
             status_code=502,
-            detail="تعذر الحصول على رد الآن. تحقق من إعدادات API ثم حاول مرة أخرى.",
+            detail="تعذر الحصول على رد من Grok الآن. تحقق من إعدادات API ثم حاول مرة أخرى.",
         )
