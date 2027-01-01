@@ -1,9 +1,9 @@
 # Nytherix AI
 
-A responsive Arabic-first AI assistant project.
+A responsive Arabic-first AI assistant project powered by the xAI Grok API.
 
 ## Current version
-**0.2.0 — connected chat foundation.** The frontend now sends chat requests to a FastAPI endpoint. The backend calls the OpenAI API when configured.
+**0.3.0 — Grok API integration.** The frontend sends chat requests to a FastAPI backend, which calls xAI's OpenAI-compatible chat completions API.
 
 ## Run locally
 1. Install Python 3.11 or newer.
@@ -11,9 +11,9 @@ A responsive Arabic-first AI assistant project.
 3. Activate it (Windows PowerShell): `.venv\\Scripts\\Activate.ps1`
 4. Install packages: `pip install -r requirements.txt`
 5. Copy `.env.example` to `.env`.
-6. Add your own API key to `.env` on your computer/server:
-   `OPENAI_API_KEY=your_key_here`
-7. Optional model setting: `OPENAI_MODEL=gpt-4.1-mini`
+6. Add your Grok API key to the local `.env` file:
+   `XAI_API_KEY=your_key_here`
+7. Optional model setting: `XAI_MODEL=grok-3-mini`
 8. Start: `uvicorn backend.main:app --reload`
 9. Visit `http://127.0.0.1:8000`.
 
@@ -28,10 +28,10 @@ Example request:
 
 ## Security notes
 - Keep the real API key in the server-side `.env` file or deployment secret store.
-- Never put secrets in frontend JavaScript, HTML, GitHub commits, or screenshots.
+- Never put secrets in frontend JavaScript, HTML, GitHub commits, screenshots, or chat messages.
 - Do not commit `.env`; it is ignored by Git.
-- API use may incur separate charges. Set usage limits in the provider account.
+- API usage may incur separate charges. Review usage and billing with a parent or guardian before enabling paid usage.
 - The current in-memory chat history belongs to the open browser session and is not persistent.
 
 ## Next milestones
-Supabase authentication and opt-in persistent memory, image input, voice interaction, and model experimentation.
+Deployment with server-side secrets, Supabase authentication and opt-in persistent memory, image input, voice interaction, and model experimentation.
