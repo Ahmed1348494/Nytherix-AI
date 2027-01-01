@@ -1,25 +1,37 @@
 # Nytherix AI
 
-A cross-platform AI assistant project by Nytherix.
+A responsive Arabic-first AI assistant project.
 
-## Project status
-**Phase 1 — foundation.** This repository contains the initial project structure and a safe local starter.
-
-## Stack
-- Python + FastAPI backend
-- HTML, CSS and JavaScript frontend
-- OpenAI API integration (server-side only; never expose API keys in browser code)
-- Supabase planned for accounts and persistent chat memory
+## Current version
+**0.2.0 — connected chat foundation.** The frontend now sends chat requests to a FastAPI endpoint. The backend calls the OpenAI API when configured.
 
 ## Run locally
 1. Install Python 3.11 or newer.
-2. Create and activate a virtual environment.
-3. Install dependencies: `pip install -r requirements.txt`
-4. Copy `.env.example` to `.env` and configure values when ready.
-5. Start the backend: `uvicorn backend.main:app --reload`
-6. Open `http://127.0.0.1:8000`.
+2. Create a virtual environment: `python -m venv .venv`
+3. Activate it (Windows PowerShell): `.venv\\Scripts\\Activate.ps1`
+4. Install packages: `pip install -r requirements.txt`
+5. Copy `.env.example` to `.env`.
+6. Add your own API key to `.env` on your computer/server:
+   `OPENAI_API_KEY=your_key_here`
+7. Optional model setting: `OPENAI_MODEL=gpt-4.1-mini`
+8. Start: `uvicorn backend.main:app --reload`
+9. Visit `http://127.0.0.1:8000`.
 
-The chat interface currently runs in demo mode until an API key is configured.
+## API
+- `GET /health` — service status and whether a key is configured (never returns the key).
+- `POST /api/chat` — accepts a message and up to 12 prior chat messages.
 
-## Safety
-Do not commit `.env`, API keys, passwords, or personal data.
+Example request:
+```json
+{"message":"مرحبًا، عرفني بنفسك","history":[]}
+```
+
+## Security notes
+- Keep the real API key in the server-side `.env` file or deployment secret store.
+- Never put secrets in frontend JavaScript, HTML, GitHub commits, or screenshots.
+- Do not commit `.env`; it is ignored by Git.
+- API use may incur separate charges. Set usage limits in the provider account.
+- The current in-memory chat history belongs to the open browser session and is not persistent.
+
+## Next milestones
+Supabase authentication and opt-in persistent memory, image input, voice interaction, and model experimentation.
