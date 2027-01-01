@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#100b20">
+  <meta name="description" content="Nytherix AI — مساعدك الذكي">
   <title>Nytherix AI</title>
   <link rel="stylesheet" href="/static/style.css">
 </head>
@@ -12,21 +13,21 @@
     <header class="topbar">
       <div class="brand-mark">N</div>
       <div><h1>Nytherix AI</h1><p>مساعدك الذكي</p></div>
-      <span class="status">نسخة تجريبية</span>
+      <span class="status">نسخة أولية</span>
     </header>
     <section class="welcome">
       <span class="eyebrow">YOUR AI · YOUR VISION</span>
       <h2>أهلًا بك في <em>Nytherix AI</em></h2>
-      <p>مساحة ذكية نطوّرها خطوة بخطوة.</p>
+      <p>اسأل، تعلّم، وابدأ في استكشاف الأفكار.</p>
     </section>
-    <section id="chat" class="chat" aria-live="polite">
-      <article class="message assistant">مرحبًا! أنا Nytherix AI. الواجهة جاهزة، وسنربط العقل الذكي في الخطوة التالية.</article>
+    <section id="chat" class="chat" aria-live="polite" aria-label="المحادثة">
+      <article class="message assistant">مرحبًا! أنا Nytherix AI. اكتب سؤالك وسأحاول مساعدتك.</article>
     </section>
     <form id="chat-form" class="composer">
-      <input id="prompt" type="text" placeholder="اكتب رسالتك هنا..." autocomplete="off" required>
+      <input id="prompt" type="text" maxlength="4000" placeholder="اكتب رسالتك هنا..." autocomplete="off" aria-label="رسالتك" required>
       <button type="submit">إرسال</button>
     </form>
-    <p class="note">هذه نسخة واجهة أولية؛ الردود الذكية ستُفعّل بعد إعداد اتصال آمن بالخادم.</p>
+    <p class="note">لا ترسل كلمات مرور أو معلومات شخصية حساسة.</p>
   </main>
   <script src="/static/app.js"></script>
 </body>
